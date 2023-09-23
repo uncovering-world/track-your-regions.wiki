@@ -16,7 +16,8 @@ We are continuously working on improving the project and its documentation. You 
 
 Understanding the user's perspective is crucial for the success of this project. We have compiled a list of user stories to better understand the needs and expectations of our users. You can read them on the following page:
 
-- [User Stories](https://github.com/OhmSpectator/track-your-regions/wiki/User-Stories)
+- [General](https://github.com/OhmSpectator/track-your-regions/wiki/User-Stories:-General)
+- [Educational](https://github.com/OhmSpectator/track-your-regions/wiki/User-Stories:-Educational)
 
 ---
 
