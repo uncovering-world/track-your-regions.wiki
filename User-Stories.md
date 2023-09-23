@@ -1,0 +1,75 @@
+# User Stories for Region Tracking API
+
+## New User
+
+1. **User Registration**  
+   - **As a**: New User  
+   - **I want**: To register for the Region Tracking service  
+   - **So that**: I can start tracking the regions I visit and the experiences I complete  
+
+## Existing User
+
+1. **Authenticate**  
+   - **As an**: Existing User  
+   - **I want**: To authenticate using an API key  
+   - **So that**: I can use authorized endpoints securely  
+
+2. **Browse Regions**  
+   - **As an**: Existing User  
+   - **I want**: To see a list of all regions or subregions of a given region  
+   - **So that**: I can explore places to visit  
+
+3. **Add Visited Region**  
+   - **As an**: Existing User  
+   - **I want**: To mark a region as visited  
+   - **So that**: It appears in my user journey  
+
+4. **Remove Visited Region**  
+   - **As an**: Existing User  
+   - **I want**: To remove a region from my visited list  
+   - **So that**: I can correct it if marked by mistake  
+
+5. **List My Visited Regions**  
+   - **As an**: Existing User  
+   - **I want**: To see a list of all regions I've visited  
+   - **So that**: I can recall my travel history  
+
+6. **Create a Journey**  
+   - **As an**: Existing User  
+   - **I want**: To create a journey consisting of regions and experiences  
+   - **So that**: I can have a curated list of places I want to visit and things I want to do  
+
+7. **Follow Other Users**  
+   - **As an**: Existing User  
+   - **I want**: To follow other users  
+   - **So that**: I can get updates on their travels and experiences  
+
+8. **List Another User's Visited Regions**  
+   - **As an**: Existing User  
+   - **I want**: To see the regions visited by another user  
+   - **So that**: I can get travel inspiration  
+
+9. **Browse Experiences**  
+   - **As an**: Existing User  
+   - **I want**: To see a list of experiences available in a specific region  
+   - **So that**: I can plan my visit  
+
+10. **Mark Experience as Completed**  
+    - **As an**: Existing User  
+    - **I want**: To mark an experience as completed in a specific region  
+    - **So that**: I can track what I've done  
+
+11. **Undo Completed Experience**  
+    - **As an**: Existing User  
+    - **I want**: To mark a previously completed experience as undone  
+    - **So that**: I can correct it if marked by mistake  
+
+12. **List My Completed Experiences**  
+    - **As an**: Existing User  
+    - **I want**: To see a list of all experiences I've completed  
+    - **So that**: I can recall my experiences  
+
+13. **List Another User's Completed Experiences**  
+    - **As an**: Existing User  
+    - **I want**: To see the experiences completed by another user  
+    - **So that**: I can get ideas for my own journey  
