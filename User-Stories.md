@@ -81,3 +81,40 @@
     - **As a**: New or Existing User
     - **I want**: To authenticate using OAuth (e.g., Google, Facebook, GitHub)
     - **So that**: I can quickly and securely access the service without creating a new password
+
+15. **Search Regions**  
+    - **As an**: Existing User  
+    - **I want**: To search for regions by name or tags  
+    - **So that**: I can find specific places more easily  
+
+16. **Search Experiences**  
+    - **As an**: Existing User  
+    - **I want**: To search for experiences by name or tags  
+    - **So that**: I can find specific activities more easily
+
+17. **Rate and Review Experiences**  
+    - **As an**: Existing User  
+    - **I want**: To rate and review experiences I've completed  
+    - **So that**: Other users can benefit from my insights
+
+18. **Export My Overall Data**  
+    - **As an**: Existing User  
+    - **I want**: To export all my visited regions, completed experiences, and journey tracks to a generic format (e.g., JSON, CSV)  
+    - **So that**: I can have a backup of my important statistics and use the data in other tools
+
+19. **On-Site Notifications for Friends' Updates**  
+    - **As an**: Existing User  
+    - **I want**: To receive light on-site notifications about new regions visited and experiences completed by users I follow  
+    - **So that**: I can stay updated on my friends' activities and feel motivated  
+
+20. **Monthly Digest for Regions and Experiences**  
+    - **As an**: Existing User  
+    - **I want**: To receive a monthly email digest summarizing updates on regions and new experiences added  
+    - **So that**: I can stay informed and plan my future journeys  
+
+21. **Advanced Privacy Settings**  
+    - **As an**: Existing User  
+    - **I want**: To manage who can see my overall journey, as well as have the option to hide specific visited regions or completed experiences  
+    - **So that**: I can have granular control over my privacy  
+
+
