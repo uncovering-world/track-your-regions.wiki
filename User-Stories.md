@@ -1,5 +1,3 @@
-# User Stories for Region Tracking API
-
 ## New User
 
 1. **User Registration**  
