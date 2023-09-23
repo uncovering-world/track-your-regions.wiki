@@ -5,7 +5,12 @@
 1. **User Registration**  
    - **As a**: New User  
    - **I want**: To register for the Region Tracking service  
-   - **So that**: I can start tracking the regions I visit and the experiences I complete  
+   - **So that**: I can start tracking the regions I visit and the experiences I complete
+
+2. **OAuth Authentication**
+   - **As a**: New or Existing User
+   - **I want**: To authenticate using OAuth (e.g., Google, Facebook, GitHub)
+   - **So that**: I can quickly and securely access the service without creating a new password
 
 ## Existing User
 
@@ -73,3 +78,8 @@
     - **As an**: Existing User  
     - **I want**: To see the experiences completed by another user  
     - **So that**: I can get ideas for my own journey  
+
+14. **OAuth Authentication**
+   - **As a**: New or Existing User
+   - **I want**: To authenticate using OAuth (e.g., Google, Facebook, GitHub)
+   - **So that**: I can quickly and securely access the service without creating a new password
