@@ -1,7 +1,3 @@
-### Track Your Regions
-
----
-
 #### Introduction
 
 Welcome to the wiki for the [Track Your Regions](https://github.com/OhmSpectator/track-your-regions) project! This platform aims to provide a web service that helps users keep track of regions they have visited and experiences they have had. For more details, you can read the [main README](https://github.com/OhmSpectator/track-your-regions/blob/main/README.md).
