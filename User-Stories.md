@@ -80,6 +80,6 @@
     - **So that**: I can get ideas for my own journey  
 
 14. **OAuth Authentication**
-   - **As a**: New or Existing User
-   - **I want**: To authenticate using OAuth (e.g., Google, Facebook, GitHub)
-   - **So that**: I can quickly and securely access the service without creating a new password
+    - **As a**: New or Existing User
+    - **I want**: To authenticate using OAuth (e.g., Google, Facebook, GitHub)
+    - **So that**: I can quickly and securely access the service without creating a new password
