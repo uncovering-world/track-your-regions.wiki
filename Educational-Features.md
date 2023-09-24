@@ -1,4 +1,4 @@
-## Educational Features for Existing Users
+## Educational Features
 
 The following user stories are designed to enrich the travel experience by focusing on educational aspects. These features aim to help users gain a deeper understanding of the regions they visit or plan to visit. From learning about a region's history and culture to understanding its environmental impact, these stories emphasize meaningful and responsible travel.
 
