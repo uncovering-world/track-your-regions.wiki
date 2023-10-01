@@ -18,6 +18,7 @@ Understanding the user's perspective is crucial for the success of this project.
 
 - [General](https://github.com/OhmSpectator/track-your-regions/wiki/User-Stories:-General)
 - [Regions Listing](https://github.com/OhmSpectator/track-your-regions/wiki/Regions-Listing)
+- [Journey Planning](https://github.com/OhmSpectator/track-your-regions/wiki/Journey-Planning)
 - [Educational Features](https://github.com/OhmSpectator/track-your-regions/wiki/Educational-Features)
 - [Engagement Level](https://github.com/OhmSpectator/track-your-regions/wiki/Engagement-Level)
 - [AI-Interview](https://github.com/OhmSpectator/track-your-regions/wiki/AI%E2%80%90Driven-Interview)
