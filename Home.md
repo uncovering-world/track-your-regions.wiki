@@ -3,25 +3,6 @@
 Welcome to the wiki for the [Track Your Regions](https://github.com/OhmSpectator/track-your-regions) project! This platform aims to provide a web service that helps users keep track of regions they have visited and experiences they have had. For more details, you can read the [main README](https://github.com/OhmSpectator/track-your-regions/blob/main/README.md).
 
 ---
----
-
-#### Regions Data Source
-
-The list of regions available in the "Track Your Regions" project is based on data from [GADM](https://gadm.org/about.html). GADM stands for "Global Administrative Areas," and it's a curated, academic project aimed at providing comprehensive geospatial data. The data from GADM is highly reliable and is used for academic research and educational purposes.
-
-Why do we use GADM?
-
-- **Comprehensive Coverage**: GADM provides data for all countries, down to subnational levels like states, provinces, and even smaller administrative units.
-- **Academic Rigor**: The data is collected and maintained with a high level of accuracy, making it a reliable source for our project.
-- **Up-to-Date**: GADM continuously updates its data sets to reflect changes in administrative or political boundaries.
-
-For more information, you can visit the [GADM about page](https://gadm.org/about.html).
-
----
-
-
-
----
 
 #### Document Drafts
 
@@ -51,5 +32,21 @@ Understanding the user's perspective is crucial for the success of this project.
 - [Domain Model](https://github.com/OhmSpectator/track-your-regions/blob/main/api/docs/domain_model.md)
 - [Domain-Driven Design Overview](https://github.com/OhmSpectator/track-your-regions/blob/main/api/docs/ddd_overview.md)
 - [Deployment README](https://github.com/OhmSpectator/track-your-regions/blob/main/deployment/README.md)
+
+---
+
+#### Regions Data Source
+
+The list of regions available in the "Track Your Regions" project is based on data from [GADM](https://gadm.org/about.html). GADM stands for "Global Administrative Areas," and it's a curated, academic project aimed at providing comprehensive geospatial data. The data from GADM is highly reliable and is used for academic research and educational purposes.
+
+Why do we use GADM?
+
+- **Comprehensive Coverage**: GADM provides data for all countries, down to subnational levels like states, provinces, and even smaller administrative units.
+- **Academic Rigor**: The data is collected and maintained with a high level of accuracy, making it a reliable source for our project.
+- **Up-to-Date**: GADM continuously updates its data sets to reflect changes in administrative or political boundaries.
+
+For more information, you can visit the [GADM about page](https://gadm.org/about.html).
+
+---
 
 Feel free to explore and contribute!
