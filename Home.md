@@ -49,7 +49,7 @@ Why do we use GADM?
 
 For more information, you can visit the [GADM about page](https://gadm.org/about.html).
 
-A page about mapping the GADM data to our mode: [GADM Mapping](https://github.com/OhmSpectator/track-your-regions/wiki/GADM-Mapping)
+A page about mapping the GADM data to our model: [GADM Mapping](https://github.com/OhmSpectator/track-your-regions/wiki/GADM-Mapping)
 
 ---
 
