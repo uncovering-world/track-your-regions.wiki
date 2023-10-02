@@ -16,13 +16,13 @@ We are continuously working on improving the project and its documentation. You 
 
 Understanding the user's perspective is crucial for the success of this project. We have compiled a list of user stories to better understand the needs and expectations of our users. You can read them on the following page:
 
-- [General](https://github.com/OhmSpectator/track-your-regions/wiki/User-Stories:-General)
-- [Regions Listing](https://github.com/OhmSpectator/track-your-regions/wiki/Regions-Listing)
-- [Journey Planning](https://github.com/OhmSpectator/track-your-regions/wiki/Journey-Planning)
-- [Educational Features](https://github.com/OhmSpectator/track-your-regions/wiki/Educational-Features)
-- [Engagement Level](https://github.com/OhmSpectator/track-your-regions/wiki/Engagement-Level)
-- [AI-Interview](https://github.com/OhmSpectator/track-your-regions/wiki/AI%E2%80%90Driven-Interview)
-- [Generic Expiriences](https://github.com/OhmSpectator/track-your-regions/wiki/Generic-Experiences)
+- [General](User-Stories:-General)
+- [Regions Listing](User-Stories:-Regions-Listing.md)
+- [Journey Planning](User-Stories:-Journey-Planning.md)
+- [Educational Features](User-Stories:-Educational-Features.md)
+- [Engagement Level](User-Stories:-Engagement-Level.md)
+- [AI-Interview](User-Stories:-AI-Driven-Interview.md)
+- [Common Experiences](User-Stories:-Common-Experiences.md)
 
 ---
 
@@ -49,7 +49,7 @@ Why do we use GADM?
 
 For more information, you can visit the [GADM about page](https://gadm.org/about.html).
 
-A page about mapping the GADM data to our model: [GADM Mapping](https://github.com/OhmSpectator/track-your-regions/wiki/GADM-Mapping)
+A page about mapping the GADM data to our model: [GADM Mapping](GADM-Mapping)
 
 ---
 

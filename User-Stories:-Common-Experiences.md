@@ -1,8 +1,11 @@
 ## Introduction
 
-The concept of "Generic Experiences" is designed to provide a baseline for meaningful engagement in any region. These experiences are not region-specific but are activities or interactions that can be completed in any region to enrich your travel experience. By participating in these generic experiences, users can gauge their level of engagement and understanding of different regions.
+The concept of "Common Experiences" is designed to provide a baseline for meaningful engagement in any region. These
+experiences are not region-specific but are activities or interactions that can be completed in any region to enrich
+your travel experience. By participating in these generic experiences, users can gauge their level of engagement and
+understanding of different regions.
 
-## List of Generic Experiences
+## List of Common Experiences
 
 ### Basic Engagement
 
@@ -57,4 +60,5 @@ The concept of "Generic Experiences" is designed to provide a baseline for meani
 - **Visit a local business (not as a customer)**: To understand the work culture.
 - **Work in a region**: Engage in short-term work or volunteer activities.
 
-By engaging in these generic experiences, users can have a well-rounded and meaningful travel experience, regardless of the region they are visiting.
+By engaging in these generic experiences, users can have a well-rounded and meaningful travel experience, regardless of
+the region they are visiting.
