@@ -24,7 +24,7 @@ Google Drive directory:
 This project is based on the principles of Domain-Driven Design (DDD). DDD is a
 software development methodology that aims to align the software model with the
 business domain. You can read more about DDD on the following page:
-[[Domain-Driven Design Overview]].
+[[DDD Overview]].
 
 The domain model is a key component of the project. It defines the entities and
 relationships that make up the core of the application. You can read more about
