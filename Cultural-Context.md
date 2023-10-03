@@ -36,6 +36,14 @@ For those interested in diving deeper into the subject, the "Cultural Context"
 section includes links to relevant media sources like articles, podcasts, and
 videos that explore the topic in more detail.
 
+### Examples of media sources
+
+- Listen API: https://listen-api.listennotes.com/api/docs/#get-api-v2-podcasts-id
+- YouTube API: https://developers.google.com/youtube/v3/docs/search/list
+- Google News API: https://newsapi.org/docs/get-started
+- Google Books API: https://developers.google.com/books/docs/v1/using
+- Google Scholar API: https://developers.google.com/scholarly-apis/guides/get-started
+
 ## Conclusion
 
 By understanding the cultural context, users can more fully appreciate and
