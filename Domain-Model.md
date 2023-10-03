@@ -13,7 +13,8 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
 - **Cultural Context**: The cultural context associated with a specific
   experience. This includes the region(s) where a specific variation 
   of the experience can be found and any relevant media sources (articles, 
-  podcasts, videos, etc.).
+  podcasts, videos, etc.). Read more about cultural context on the 
+  [[Cultural Context]] page.
 
 ## Entities
 
