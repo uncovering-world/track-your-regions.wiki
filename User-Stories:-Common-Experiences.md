@@ -28,6 +28,7 @@ understanding of different regions.
 
 ### Language and Communication
 
+- **Learn the local alphabet**: To pronounce words and read signs.
 - **Learn a list of basic phrases in the local language**: Such as "hi," "bye," "thanks," etc.
 - **Use the local transportation system**: Navigate the region like a local.
 
