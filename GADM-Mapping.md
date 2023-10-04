@@ -29,6 +29,74 @@ We've chosen to import the GADM data into a PostGIS-enabled PostgreSQL database.
 ogr2ogr -f "PostgreSQL" PG:"dbname=your_db user=your_user" your_file.gpkg
 ```
 
+### Automation
+
+The import process is now automated with the Makefile in the `deployment` directory. You can run the following command
+to import the GADM data into PosyGIS database:
+
+```bash
+make init-db
+```
+
+It will deploy a PostGIS-enabled PostgreSQL database within a Docker container and import the GADM data into it.
+
+## Coexisting Databases: `tyr` and `gadm` Schemas
+
+In our project, we have two main datasets that need to be managed: the GADM data and our custom `tyr` data. The GADM
+data is an external resource, curated by another organization and imported into our system from a GeoPackage (GPKG)
+file. On the other hand, the `tyr` dataset is generated and maintained by us. Given their distinct sources and purposes
+but related nature, we've opted to keep both datasets in the same DBMS but in different schemas.
+
+### Why Keep Them in the Same DBMS?
+
+#### Performance Benefits
+
+Since both datasets are closely related in the context of our application, having them in the same DBMS can offer
+performance benefits. For example, join operations between tables in the two schemas will be faster than if they were in
+separate DBMS instances.
+
+#### Simplified Management
+
+Having a single DBMS instance simplifies management overhead. Backup operations, monitoring, and scaling can all be
+managed in one place.
+
+#### Resource Utilization
+
+Using the same DBMS instance allows for better resource utilization, as both schemas will share the same memory, CPU,
+and disk resources. This can be more cost-effective.
+
+### Why Use Different Schemas?
+
+#### Data Isolation
+
+Each schema can have its own set of permissions, providing an additional layer of security. This is particularly
+important given that the `gadm` data is an external resource not maintained by us, while the `tyr` data is.
+
+#### Clear Organization
+
+It's easier to understand the role and source of each table when they are organized into schemas. This is crucial for
+long-term maintainability and for onboarding new developers or handing off the project.
+
+#### Flexibility in Backup and Restore
+
+Different schemas can be backed up and restored independently, offering more flexibility in data management strategies.
+For example, since the `gadm` data is less likely to change frequently (being an external, curated set), it might
+require different backup schedules compared to the frequently updated `tyr` data.
+
+#### Ownership and Maintenance
+
+The `gadm` schema is created from a GeoPackage file maintained by an external organization. Its structure and data might
+adhere to guidelines and standards that we don't control. The `tyr` schema, on the other hand, is fully under our
+control. Keeping them in separate schemas allows for independent evolution, which is important for future changes and
+migrations.
+
+### Summary
+
+In summary, keeping both `gadm` and `tyr` datasets in the same DBMS but in different schemas offers a balance between
+performance and maintainability. This approach allows us to reap the benefits of related data locality and simplified
+management while still maintaining clear boundaries and flexibility between the two distinct datasets.
+
+
 ## Mapping to Domain Model
 
 ### Region Entity
