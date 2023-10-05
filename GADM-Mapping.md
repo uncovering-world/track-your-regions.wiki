@@ -1,126 +1,117 @@
 # GADM File Mapping to Domain Model
 
-This page provides an overview of the GADM (Global Administrative Areas) file and outlines how we can map its data to our domain model for the Region and Experience Tracking Service.
+This page provides an overview of the GADM (Global Administrative Areas) file and outlines how we can map its data to
+our domain model for the Region and Experience Tracking Service.
 
 ## Overview of GADM
 
-GADM is a spatial database of the world's administrative areas, such as countries, regions, and sub-regions. It contains boundary coordinates and other metadata for these areas.
+GADM is a spatial database of the world's administrative areas, such as countries, regions, and sub-regions. It contains
+boundary coordinates and other metadata for these areas.
 
-### Data Structure
+The GADM data is available for download here: https://gadm.org/download_world.html
 
-GADM files usually contain the following fields:
+### File Format
 
-- `GID`: Global unique identifier
-- `NAME`: Name of the region
-- `TYPE`: Type of region (e.g., Country, State, City)
-- `PARENT`: Parent region
-- ...and more.
+The World GADM data is available as either a geopackage or a geodatabase.
 
-## Why PostGIS?
+#### Geopackage
 
-We've chosen to import the GADM data into a PostGIS-enabled PostgreSQL database. PostGIS adds geospatial capabilities to PostgreSQL, allowing for efficient querying and manipulation of geographic data.
+Useful links: 
 
-## Importing GADM to PostGIS
+- [OGC E-Learning](https://opengeospatial.github.io/e-learning/geopackage/text/basic-index.html)
+- [Getting Started With GeoPackage](https://www.geopackage.org/guidance/getting-started.html)
 
-1. **Install PostGIS**: Make sure your PostgreSQL installation has PostGIS enabled.
-2. **Import Command**: Use `ogr2ogr` to import the GADM file into your PostGIS database.
+## Contents of GADM Geopackage
 
-```bash
-ogr2ogr -f "PostgreSQL" PG:"dbname=your_db user=your_user" your_file.gpkg
-```
+The GADM GeoPackage is a specialized SQLite database file that serves as a comprehensive source for geospatial data. It is an essential part of the Region Exploration Service, providing raw geographical data that is read-only and serves as a source of authoritative geographical knowledge.
 
-### Automation
+### Table Structure
 
-The import process is now automated with the Makefile in the `deployment` directory. You can run the following command
-to import the GADM data into PosyGIS database:
+The primary table, `gadm_410`, contains multiple columns that capture different attributes of geographical entities.
 
-```bash
-make init-db
-```
+#### Columns
 
-It will deploy a PostGIS-enabled PostgreSQL database within a Docker container and import the GADM data into it.
+- **fid**: Auto-incremented integer, serves as the primary key.
+- **geom**: Geometry in the form of MULTIPOLYGON, captures the spatial characteristics.
+- **UID**: Integer, a unique identifier.
+- **GID_0, GID_1, ..., GID_5**: Text fields serving as geographical identifiers at different hierarchical levels.
+- **NAME_0, NAME_1, ..., NAME_5**: Names of geographical entities at different levels.
+- **VARNAME_0, VARNAME_1, ..., VARNAME_4**: Alternative names or variations.
+- **NL_NAME_1, NL_NAME_2, NL_NAME_3**: Local names in native languages.
+- **ISO_1, HASC_1, ..., HASC_3, CC_1, ..., CC_5**: Codes for regions at various levels.
+- **TYPE_1, ..., TYPE_5, ENGTYPE_1, ..., ENGTYPE_5**: Descriptive types in native and English languages.
+- **VALIDFR_1, ..., VALIDFR_4**: Validity periods for the different geographical levels.
+- **GOVERNEDBY, SOVEREIGN, DISPUTEDBY**: Governing details and dispute information.
+- **REGION, VARREGION, COUNTRY, CONTINENT, SUBCONT**: Geographical categorizations.
 
-## Coexisting Databases: `tyr` and `gadm` Schemas
+#### Triggers
 
-In our project, we have two main datasets that need to be managed: the GADM data and our custom `tyr` data. The GADM
-data is an external resource, curated by another organization and imported into our system from a GeoPackage (GPKG)
-file. On the other hand, the `tyr` dataset is generated and maintained by us. Given their distinct sources and purposes
-but related nature, we've opted to keep both datasets in the same DBMS but in different schemas.
+The table comes with a set of triggers for maintaining spatial indices and feature counts, which are essential for performance optimization during geospatial queries.
 
-### Why Keep Them in the Same DBMS?
+### Hierarchy Representation
 
-#### Performance Benefits
+The hierarchy in the GADM GeoPackage is implicitly represented through the columns with different `GID` and `NAME` levels (GID_0, GID_1, ..., GID_5 and NAME_0, NAME_1, ..., NAME_5). Each row in the table can have identifiers at multiple levels, representing its position in the geographical hierarchy.
 
-Since both datasets are closely related in the context of our application, having them in the same DBMS can offer
-performance benefits. For example, join operations between tables in the two schemas will be faster than if they were in
-separate DBMS instances.
+For example, a row with:
+- `GID_0` as the country ID
+- `GID_1` as the state ID
+- `GID_2` as the county ID
 
-#### Simplified Management
+indicates a hierarchical relationship where the county is part of the state, which is in turn part of the country.
 
-Having a single DBMS instance simplifies management overhead. Backup operations, monitoring, and scaling can all be
-managed in one place.
+#### Hierarchy Representation with Albania Example
 
-#### Resource Utilization
+The hierarchy in the GADM GeoPackage is implicitly represented through columns like `GID_0`, `GID_1`, ..., `GID_5` and `NAME_0`, `NAME_1`, ..., `NAME_5`. To illustrate this, consider the following example featuring regions within Albania:
 
-Using the same DBMS instance allows for better resource utilization, as both schemas will share the same memory, CPU,
-and disk resources. This can be more cost-effective.
+- **GID_0**: ALB, **NAME_0**: Albania
+    - **GID_1**: ALB.1_1, **NAME_1**: Berat
+        - **GID_2**: ALB.1_1.1_1, **NAME_2**: Berat
+        - **GID_2**: ALB.1_1.2_1, **NAME_2**: Kuçovë
+        - **GID_2**: ALB.1_1.3_1, **NAME_2**: Skrapar
+    - **GID_1**: ALB.2_1, **NAME_1**: Dibër
+        - **GID_2**: ALB.2_1.1_1, **NAME_2**: Bulqizë
+        - **GID_2**: ALB.2_1.2_1, **NAME_2**: Dibër
+        - **GID_2**: ALB.2_1.3_1, **NAME_2**: Mat
 
-### Why Use Different Schemas?
+Each row in the table can have identifiers at multiple levels, reflecting its position in the geographical hierarchy. For instance, a row with `GID_2` as ALB.1_1.1_1 indicates that it represents the Berat region at the `GID_2` level, which is part of the Berat region at the `GID_1` level, and all are in turn part of Albania at the `GID_0` level.
 
-#### Data Isolation
-
-Each schema can have its own set of permissions, providing an additional layer of security. This is particularly
-important given that the `gadm` data is an external resource not maintained by us, while the `tyr` data is.
-
-#### Clear Organization
-
-It's easier to understand the role and source of each table when they are organized into schemas. This is crucial for
-long-term maintainability and for onboarding new developers or handing off the project.
-
-#### Flexibility in Backup and Restore
-
-Different schemas can be backed up and restored independently, offering more flexibility in data management strategies.
-For example, since the `gadm` data is less likely to change frequently (being an external, curated set), it might
-require different backup schedules compared to the frequently updated `tyr` data.
-
-#### Ownership and Maintenance
-
-The `gadm` schema is created from a GeoPackage file maintained by an external organization. Its structure and data might
-adhere to guidelines and standards that we don't control. The `tyr` schema, on the other hand, is fully under our
-control. Keeping them in separate schemas allows for independent evolution, which is important for future changes and
-migrations.
-
-### Summary
-
-In summary, keeping both `gadm` and `tyr` datasets in the same DBMS but in different schemas offers a balance between
-performance and maintainability. This approach allows us to reap the benefits of related data locality and simplified
-management while still maintaining clear boundaries and flexibility between the two distinct datasets.
+This hierarchical information can be invaluable for understanding the geographical context in various parts of the Region Exploration Service.
 
 
-## Mapping to Domain Model
+### Use Cases in Region Exploration Service
 
-### Region Entity
+- **Initialization**: Used for initial populating of the Main Database with hierarchical and geographical information.
+- **Query Enrichment**: For advanced queries requiring extra geographical context, the service can refer back to the GADM GeoPackage.
+- **Data Integrity**: Serves as the reference point for any geographical data, ensuring consistency and reliability.
 
-- `ID`: Mapped from `GID`
-- `Name`: Mapped from `NAME`
-- `ParentRegionID`: Mapped from `PARENT`
-- `HasSubregions`: Computed based on child entries
+### Note
 
-### Experience Entity
+The GADM GeoPackage is read-only within the service and is only used as a source of data.
 
-Need to manually link experiences to regions, as GADM does not provide experience data.
+## Coexistence of GADM GeoPackage and Main Database
 
-### RegionReport and ExperienceReport
+The Region Exploration Service utilizes two primary data sources:
 
-These entities will be created based on user interactions and are not directly mapped from GADM data.
+1. **GADM GeoPackage**: A read-only SQLite database containing comprehensive geospatial data, including geometries, different names for regions, and disrupted areas.
+2. **Main Database**: The operational database used for managing the service, explicitly hierarchical and designed for read-write operations.
 
-### Querying Data
+These databases coexist in a complementary fashion, with the Main Database serving operational needs and the GADM GeoPackage acting as an authoritative source of geographical knowledge.
 
-With PostGIS, you can run spatial SQL queries to fetch or manipulate the geospatial data. For example, to get all sub-regions of a specific region:
+### Initialization and Hierarchy
 
-```sql
-SELECT * FROM gadm_table WHERE PARENT = 'some_parent_id';
-```
-## Limitations and Considerations
-- **Data Size**: GADM data can be quite large; make sure your database is optimized for performance.
-- **Data Updates**: GADM data is static in our case; however, keep in mind how often you might need to update it.
+- **Initialization**: The Main Database is initialized using data from the GADM GeoPackage. This includes creating hierarchical relationships between regions, in contrast to the non-hierarchical nature of GADM.
+- **References**: Each entry in the Main Database contains a reference to its corresponding original region in the GADM GeoPackage. This enables traceability and ensures that the source of each piece of information is clear.
+
+### Functional Roles
+
+- **GADM GeoPackage**:
+    - **Read-Only**: Never modified during the service operation.
+    - **Source of Knowledge**: Provides extra information like alternative names for regions, disrupted areas, and precise geometries.
+
+- **Main Database**:
+    - **Read-Write**: Actively used for all CRUD operations in the service.
+    - **Hierarchical**: Designed to represent regions in a hierarchical fashion, useful for features like nested queries and aggregations.
+
+### Use-Cases
+
+- **Querying**: For most operational queries, the Main Database is used. However, for advanced queries requiring additional geographic context, the service can refer back to the GADM GeoPackage.
