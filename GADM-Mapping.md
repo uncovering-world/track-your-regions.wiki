@@ -1,5 +1,3 @@
-# GADM File Mapping to Domain Model
-
 This page provides an overview of the GADM (Global Administrative Areas) file and outlines how we can map its data to
 our domain model for the Region and Experience Tracking Service.
 
