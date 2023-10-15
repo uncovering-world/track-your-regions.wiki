@@ -84,4 +84,13 @@ A page about mapping the GADM data to our model: [GADM Mapping](GADM-Mapping)
 
 ---
 
+#### Web UI drafts
+
+We are on the process of designing the web UI for the project. You can find
+drafts of the UI in the following wiki pages:
+
+- [[UI: Regions Listing, Draft]]
+
+---
+
 Feel free to explore and contribute!
