@@ -19,6 +19,7 @@ geographical proximity, cultural similarities, or political boundaries.
 - Criteria can be based on geographical, cultural, political, or custom user-defined parameters.
 - Introduce a flexible view architecture to accommodate various thematic explorations of regions.
 
+The main View document is [here](https://github.com/OhmSpectator/track-your-regions/wiki/Application-View-Architecture)
 
 ## Update Domain Model
 
