@@ -6,8 +6,13 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   regions and experiences.
 - **Visitor**: A user who has not registered an account.
 - **Registered User**: A user who has registered an account.
-- **Region**: A geographical area that can be visited by a user. Regions are
-  structured hierarchically, meaning a region can contain sub-regions.
+- **Administrative Division**: A specific administrative division, representing
+  the formal geographic areas. The administrative divisions are structured
+  hierarchically, meaning an administrative division can contain sub-divisions.
+- **Region**: A conceptual or thematic grouping of Administrative Divisions or
+  other Regions, based on criteria like cultural, geographical, or historical 
+  aspects. Can be visited by a user. Regions are structured hierarchically,
+  meaning a region can contain sub-regions.
 - **Experience**: An activity or sight that can be completed or seen in a
   region.
 - **Cultural Context**: The cultural context associated with a specific
@@ -26,12 +31,24 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   - `Username`: User's chosen name (For Registered Users, optional for Visitors)
   - `Role`: User's role in the application (Registered/Visitor)
 
+### AdministrativeDivision
+
+- **Description**: A specific administrative division, representing the formal
+  geographic areas.
+- **Attributes**:
+  - `ID`: Unique identifier
+  - `Name`: Name of the administrative division
+  - `ParentDivisionID`: ID of the parent division, if any
+  - `HasSubdivisions`: Boolean flag indicating if this division has subdivisions
+
 ### Region
 
-- **Description**: A geographical area that can be visited.
+- **Description**: A conceptual or thematic grouping of Administrative Divisions
+  or other Regions, based on various criteria. Can be visited by a user.
 - **Attributes**:
   - `ID`: Unique identifier
   - `Name`: Name of the region
+  - `Description`: Description of the region
   - `ParentRegionID`: ID of the parent region, if any
   - `HasSubregions`: Boolean flag indicating if this region has subregions
 
@@ -44,16 +61,27 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
   - `CulturalContextID`: ID of associated cultural context
   - `RegionIDs`: IDs of the regions where the experience can be found
 
+### AdminDivisionReport
+
+- **Description**: Represents a user's relationship with an administrative
+  division. Can be unvisited, planned or visited.
+- **Attributes**:
+  - `UserID`: ID of the user
+  - `AdminDivisionID`: ID of the administrative division
+  - `Status`: Unvisited/Planned/Visited
+  - `VisitDates`: Optional list of all visit dates
+  - `NumberOfVisits`: Total number of visits
+
 ### RegionReport
 
-- **Description**: Represents a user's relationship with a region. Can be either planned or visited.
+- **Description**: Represents a user's relationship with a region. Can be
+  unvisited, planned or visited.
 - **Attributes**:
   - `UserID`: ID of the user
   - `RegionID`: ID of the region
-  - `Status`: Planned/Visited
+  - `Status`: Unvisited/Planned/Visited
   - `VisitDates`: Optional list of all visit dates
   - `NumberOfVisits`: Total number of visits
-  - `
 
 ### ExperienceReport
 
@@ -101,12 +129,24 @@ For an overview of Domain-Driven Design (DDD) and key terms used in this documen
 
 ## Domain Events
 
+### AdminDivisionInteracted
+
+- **Description**: Triggered when a user marks an administrative division as
+  visited or planned.
+- **Attributes**:
+  - `UserID`
+  - `AdminDivisionID`
+- **Effect**: Triggers a check and potential update of the parent entity's
+  visit status.
+
 ### RegionInteracted
 
 - **Description**: Triggered when a user marks a region as visited or planned.
 - **Attributes**:
   - `UserID`
   - `RegionID`
+- **Effect**: Triggers a check and potential update of the parent entity's
+  visit status.
 
 ### ExperienceInteracted
 
