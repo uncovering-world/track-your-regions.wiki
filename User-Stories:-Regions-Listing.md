@@ -10,5 +10,5 @@ This page focuses on the functionality of listing and exploring regions within o
 
 ### Search Regions
 - **As a**: User
-- **I want**: To search for regions by name or tags.
+- **I want**: To search for regions by name.
 - **So that**: I can find specific places more easily.
