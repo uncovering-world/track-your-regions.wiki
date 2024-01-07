@@ -53,8 +53,6 @@ expectations of our users. You can read them on the following page:
 - [Backend README](https://github.com/OhmSpectator/track-your-regions/blob/main/backend/README.md)
 - [Frontend README](https://github.com/OhmSpectator/track-your-regions/blob/main/frontend/README.md)
 - [API Documentation](https://github.com/OhmSpectator/track-your-regions/blob/main/api/README.md)
-- [Domain Model](https://github.com/OhmSpectator/track-your-regions/blob/main/api/docs/domain_model.md)
-- [Domain-Driven Design Overview](https://github.com/OhmSpectator/track-your-regions/blob/main/api/docs/ddd_overview.md)
 - [Deployment README](https://github.com/OhmSpectator/track-your-regions/blob/main/deployment/README.md)
 
 ---
