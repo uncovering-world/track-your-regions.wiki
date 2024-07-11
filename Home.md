@@ -59,24 +59,25 @@ expectations of our users. You can read them on the following page:
 
 #### Regions Data Source
 
-The list of regions available in the "Track Your Regions" project is based on
-data from [GADM](https://gadm.org/about.html). GADM stands for "Global
-Administrative Areas," and it's a curated, academic project aimed at providing
-comprehensive geospatial data. The data from GADM is highly reliable and is used
-for academic research and educational purposes.
+The list of regions available in the "Track Your Regions" project is primarily based on
+data from [GADM](https://gadm.org/about.html). GADM stands for "Global Administrative
+Areas," and it's a curated, academic project aimed at providing comprehensive geospatial
+data. However, we have encountered several issues with GADM, including:
 
-Why do we use GADM?
+1. **Data Errors**: Some regions have inaccuracies 
+   ([issue #20](https://github.com/OhmSpectator/track-your-regions/issues/20), 
+   [issue #28](https://github.com/OhmSpectator/track-your-regions/issues/28)).
+2. **Grouping Ambiguity**: The grouping of regions is sometimes unclear 
+   ([issue #63](https://github.com/OhmSpectator/track-your-regions/issues/63)).
+3. **Overly Formal Data**: Includes overly formal data, such as postal regions in Spain.
+4. **Outdated Information**: The data was expected to be updated in Fall 2023, but as of 
+   Summer 2024, it has not been updated.
 
-- **Comprehensive Coverage**: GADM provides data for all countries, down to
-  subnational levels like states, provinces, and even smaller administrative
-  units.
-- **Academic Rigor**: The data is collected and maintained with a high level of
-  accuracy, making it a reliable source for our project.
-- **Up-to-Date**: GADM continuously updates its data sets to reflect changes in
-  administrative or political boundaries.
+Given these issues, we are considering alternatives such as:
 
-For more information, you can visit
-the [GADM about page](https://gadm.org/about.html).
+* ESRI Administrative Boundaries ([issue #219](https://github.com/OhmSpectator/track-your-regions/issues/219))
+* Cosmogony for OSM ([issue #206](https://github.com/OhmSpectator/track-your-regions/issues/206))
+
 
 A page about mapping the GADM data to our model: [GADM Mapping](GADM-Mapping)
 
